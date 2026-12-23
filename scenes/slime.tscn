@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://c0alohtn3pu4"]
+
+[ext_resource type="Script" uid="uid://bjrjp1iiig18k" path="res://scripts/slime.gd" id="1_n6pvg"]
+[ext_resource type="Texture2D" uid="uid://df7mhts3odnc8" path="res://assets/sprites/slime_green.png" id="1_p2gj0"]
+[ext_resource type="PackedScene" uid="uid://cgojxlr43gtuu" path="res://scenes/killzone.tscn" id="2_n6pvg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pjw23"]
+atlas = ExtResource("1_p2gj0")
+region = Rect2(0, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2npkn"]
+atlas = ExtResource("1_p2gj0")
+region = Rect2(24, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fd6lc"]
+atlas = ExtResource("1_p2gj0")
+region = Rect2(48, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gstla"]
+atlas = ExtResource("1_p2gj0")
+region = Rect2(72, 24, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_l2dy4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pjw23")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2npkn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fd6lc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gstla")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l2dy4"]
+size = Vector2(9, 13)
+
+[node name="slime" type="Node2D" unique_id=1928555913]
+script = ExtResource("1_n6pvg")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2057539260]
+sprite_frames = SubResource("SpriteFrames_l2dy4")
+autoplay = "default"
+frame = 2
+frame_progress = 0.28944966
+
+[node name="killzone" parent="AnimatedSprite2D" unique_id=915030889 instance=ExtResource("2_n6pvg")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AnimatedSprite2D/killzone" unique_id=1914728842]
+position = Vector2(0, 5)
+shape = SubResource("RectangleShape2D_l2dy4")
+
+[node name="RayCastright" type="RayCast2D" parent="AnimatedSprite2D/killzone" unique_id=1141077869]
+position = Vector2(0, 4)
+target_position = Vector2(6, 0)
+
+[node name="RayCastleft" type="RayCast2D" parent="AnimatedSprite2D/killzone" unique_id=919090212]
+position = Vector2(0, 4)
+target_position = Vector2(-6, 0)
